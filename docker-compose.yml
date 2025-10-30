@@ -19,19 +19,8 @@ services:
     ports:
       - "3001:3001"
     environment:
-      # WAJIB: path storage di dalam container
       STORAGE_DIR: /app/server/storage
-
-      # Vector DB (direkomendasikan)
       VECTOR_DB: qdrant
       QDRANT_URL: http://qdrant:6333
-      # QDRANT_API_KEY: ${QDRANT_API_KEY}   # kalau Qdrant pakai API key
-
-      # (Opsional) Samakan UID/GID kalau perlu masalah permission
-      # UID: "1000"
-      # GID: "1000"
     volumes:
-      # Persist data AnythingLLM
       - ./anythingllm_storage:/app/server/storage
-      # (Opsional tapi direkomendasikan) persist file .env aplikasi
-      - ./anythingllm_storage/.env:/app/server/.env
